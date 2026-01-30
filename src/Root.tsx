@@ -1,46 +1,46 @@
-import "./index.css";
+import React from "react";
 import { Composition } from "remotion";
-import { HelloWorld, myCompSchema } from "./HelloWorld";
-import { Logo, myCompSchema2 } from "./HelloWorld/Logo";
-
-// Each <Composition> is an entry in the sidebar!
+import { FixYourLife, config } from "./videos/fix-your-life";
+import {
+  ClaudeCodeTutorial,
+  config as ClaudeCodeConfig,
+} from "./videos/claude-code-tutorial";
+import {
+  Xiaomi17ProTarantino,
+  config as Xiaomi17ProConfig,
+} from "./videos/xiaomi-17pro-tarantino";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* Main full video */}
       <Composition
-        // You can take the "id" to render a video:
-        // npx remotion render HelloWorld
-        id="HelloWorld"
-        component={HelloWorld}
-        durationInFrames={150}
-        fps={30}
-        width={1920}
-        height={1080}
-        // You can override these props for each render:
-        // https://www.remotion.dev/docs/parametrized-rendering
-        schema={myCompSchema}
-        defaultProps={{
-          titleText: "Welcome to Remotion",
-          titleColor: "#000000",
-          logoColor1: "#91EAE4",
-          logoColor2: "#86A8E7",
-        }}
+        id={config.id}
+        component={FixYourLife}
+        durationInFrames={config.durationInFrames}
+        fps={config.fps}
+        width={config.width}
+        height={config.height}
       />
 
-      {/* Mount any React component to make it show up in the sidebar and work on it individually! */}
+      {/* Claude Code Tutorial */}
       <Composition
-        id="OnlyLogo"
-        component={Logo}
-        durationInFrames={150}
-        fps={30}
-        width={1920}
-        height={1080}
-        schema={myCompSchema2}
-        defaultProps={{
-          logoColor1: "#91dAE2" as const,
-          logoColor2: "#86A8E7" as const,
-        }}
+        id={ClaudeCodeConfig.id}
+        component={ClaudeCodeTutorial}
+        durationInFrames={ClaudeCodeConfig.durationInFrames}
+        fps={ClaudeCodeConfig.fps}
+        width={ClaudeCodeConfig.width}
+        height={ClaudeCodeConfig.height}
+      />
+
+      {/* Xiaomi 17 Pro - Tarantino Style */}
+      <Composition
+        id={Xiaomi17ProConfig.id}
+        component={Xiaomi17ProTarantino}
+        durationInFrames={Xiaomi17ProConfig.durationInFrames}
+        fps={Xiaomi17ProConfig.fps}
+        width={Xiaomi17ProConfig.width}
+        height={Xiaomi17ProConfig.height}
       />
     </>
   );

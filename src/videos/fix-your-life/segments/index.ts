@@ -1,0 +1,9 @@
+export { Intro } from "./Intro";
+export { SectionOne } from "./SectionOne";
+export { SectionTwo } from "./SectionTwo";
+export { SectionThree } from "./SectionThree";
+export { SectionFour } from "./SectionFour";
+export { SectionFive } from "./SectionFive";
+export { SectionSix } from "./SectionSix";
+export { SectionSeven } from "./SectionSeven";
+export { Outro } from "./Outro";
